@@ -1,0 +1,185 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2018  Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions 
+# and other software and tools, and its AMPP partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License 
+# Subscription Agreement, the Intel Quartus Prime License Agreement,
+# the Intel FPGA IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Intel and sold by Intel or its authorized distributors.  Please
+# refer to the applicable agreement for further details.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+# Date created = 21:35:25  November 21, 2025
+#
+# -------------------------------------------------------------------------- #
+#
+# Notes:
+#
+# 1) The default values for assignments are stored in the file:
+#		Processador_8bits_8051_assignment_defaults.qdf
+#    If this file doesn't exist, see file:
+#		assignment_defaults.qdf
+#
+# 2) Altera recommends that you do not modify this file. This
+#    file is updated automatically by the Quartus Prime software
+#    and any changes you make may be lost or overwritten.
+#
+# -------------------------------------------------------------------------- #
+
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CEBA4F23C7
+set_global_assignment -name TOP_LEVEL_ENTITY v8051_module
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 18.1.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "21:35:25  NOVEMBER 21, 2025"
+set_global_assignment -name LAST_QUARTUS_VERSION "18.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
+set_global_assignment -name EDA_SIMULATION_TOOL "ModelSim-Altera (Verilog)"
+set_global_assignment -name EDA_TIME_SCALE "1 ps" -section_id eda_simulation
+set_global_assignment -name EDA_OUTPUT_DATA_FORMAT "VERILOG HDL" -section_id eda_simulation
+set_global_assignment -name VERILOG_FILE sub.v
+set_global_assignment -name VERILOG_FILE tb_sub.v
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
+set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_v8051_module -section_id eda_simulation
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_sub -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_sub
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_sub -section_id tb_sub
+set_global_assignment -name VERILOG_FILE add.v
+set_global_assignment -name VERILOG_FILE tb_add.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_add -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_add
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_add -section_id tb_add
+set_global_assignment -name VERILOG_FILE mul.v
+set_global_assignment -name VERILOG_FILE tb_mul.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_mul -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_mul
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_mul -section_id tb_mul
+set_global_assignment -name VERILOG_FILE div.v
+set_global_assignment -name VERILOG_FILE tb_div.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_div -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_div
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_div -section_id tb_div
+set_global_assignment -name VERILOG_FILE da.v
+set_global_assignment -name VERILOG_FILE tb_da.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_da -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_da
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_da -section_id tb_da
+set_global_assignment -name VERILOG_FILE anot.v
+set_global_assignment -name VERILOG_FILE tb_anot.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_anot -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_anot
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_anot -section_id tb_anot
+set_global_assignment -name VERILOG_FILE aand.v
+set_global_assignment -name VERILOG_FILE tb_aand.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_aand -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_aand
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_aand -section_id tb_aand
+set_global_assignment -name VERILOG_FILE axor.v
+set_global_assignment -name VERILOG_FILE tb_axor.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_axor -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_axor
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_axor -section_id tb_axor
+set_global_assignment -name VERILOG_FILE aor.v
+set_global_assignment -name VERILOG_FILE tb_aor.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_aor -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_aor
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_aor -section_id tb_aor
+set_global_assignment -name VERILOG_FILE rl.v
+set_global_assignment -name VERILOG_FILE tb_rl.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_rl -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_rl
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_rl -section_id tb_rl
+set_global_assignment -name VERILOG_FILE rlc.v
+set_global_assignment -name VERILOG_FILE tb_rlc.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_rlc -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_rlc
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_rlc -section_id tb_rlc
+set_global_assignment -name VERILOG_FILE rr.v
+set_global_assignment -name VERILOG_FILE tb_rr.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_rr -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_rr
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_rr -section_id tb_rr
+set_global_assignment -name VERILOG_FILE rrc.v
+set_global_assignment -name VERILOG_FILE tb_rrc.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_rrc -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_rrc
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_rrc -section_id tb_rrc
+set_global_assignment -name VERILOG_FILE pcuadd.v
+set_global_assignment -name VERILOG_FILE tb_pcuadd.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_pcuadd -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_pcuadd
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_pcuadd -section_id tb_pcuadd
+set_global_assignment -name VERILOG_FILE pcsadd.v
+set_global_assignment -name VERILOG_FILE tb_pcsadd.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_pcsadd -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_pcsadd
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_pcsadd -section_id tb_pcsadd
+set_global_assignment -name VERILOG_FILE v8051_ALU_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_ALU_module.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_ALU_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_ALU_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_ALU_module -section_id tb_v8051_ALU_module
+set_global_assignment -name VERILOG_FILE v8051_ROM_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_ROM_module.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_ROM_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_ROM_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_ROM_module -section_id tb_v8051_ROM_module
+set_global_assignment -name VERILOG_FILE v8051_RAM_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_RAM_module.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_RAM_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_RAM_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_RAM_module -section_id tb_v8051_RAM_module
+set_global_assignment -name VERILOG_FILE v8051_DEC_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_DEC_module.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_DEC_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_DEC_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_DEC_module -section_id tb_v8051_DEC_module
+set_global_assignment -name VERILOG_FILE v8051_CTR_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_CTR_module.v
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_CTR_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_CTR_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_CTR_module -section_id tb_v8051_CTR_module
+set_global_assignment -name VERILOG_FILE v8051_module.v
+set_global_assignment -name VERILOG_FILE tb_v8051_module.v
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_sub.v -section_id tb_sub
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_add.v -section_id tb_add
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_mul.v -section_id tb_mul
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_div.v -section_id tb_div
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_da.v -section_id tb_da
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_anot.v -section_id tb_anot
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_aand.v -section_id tb_aand
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_axor.v -section_id tb_axor
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_aor.v -section_id tb_aor
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_rl.v -section_id tb_rl
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_rlc.v -section_id tb_rlc
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_rr.v -section_id tb_rr
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_rrc.v -section_id tb_rrc
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_pcuadd.v -section_id tb_pcuadd
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_pcsadd.v -section_id tb_pcsadd
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_ALU_module.v -section_id tb_v8051_ALU_module
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_ROM_module.v -section_id tb_v8051_ROM_module
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_RAM_module.v -section_id tb_v8051_RAM_module
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_DEC_module.v -section_id tb_v8051_DEC_module
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_CTR_module.v -section_id tb_v8051_CTR_module
+set_global_assignment -name EDA_TEST_BENCH_NAME tb_v8051_module -section_id eda_simulation
+set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_v8051_module
+set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_v8051_module -section_id tb_v8051_module
+set_global_assignment -name EDA_TEST_BENCH_FILE tb_v8051_module.v -section_id tb_v8051_module
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

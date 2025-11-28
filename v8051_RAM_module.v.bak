@@ -1,0 +1,113 @@
+module v8051_RAM_module (
+    input clk,
+    input rst,
+    
+    input [7:0] ram_addr,      
+    input [7:0] ram_data_in,    
+    input in_bit_data,        
+    input ram_wr,           
+    input ram_rd,              
+    input is_bit_addr,       
+    
+    output reg [7:0] ram_data_out, 
+    output reg out_bit_data       
+);
+
+    // Memória Interna (Lower 128 Bytes: 00h - 7Fh)
+    reg [7:0] iram [0:127];
+    
+    reg [7:0] sfr_P0, sfr_SP, sfr_DPL, sfr_DPH, sfr_P1, sfr_P2, sfr_P3;
+    reg [7:0] sfr_PSW, sfr_ACC, sfr_B;
+
+    // Variáveis auxiliares para lógica de bit
+    integer bit_index;
+    reg [7:0] byte_addr_from_bit;
+    reg [7:0] temp_byte;
+
+    // Inicialização e Reset
+    integer i;
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            //Limpa RAM
+            for (i=0; i<128; i=i+1) iram[i] <= 8'h00;
+            
+            //Valores de Reset dos SFRs 
+            sfr_P0 <= 8'hFF; sfr_P1 <= 8'hFF; sfr_P2 <= 8'hFF; sfr_P3 <= 8'hFF;
+            sfr_SP <= 8'h07; 
+            sfr_ACC <= 8'h00; sfr_B <= 8'h00; sfr_PSW <= 8'h00;
+
+            ram_data_out <= 8'h00;
+            out_bit_data <= 1'b0;
+        end 
+        else begin
+            
+				// MODO DE BIT
+          
+            if (is_bit_addr) begin
+				
+                bit_index = ram_addr[2:0]; // Os 3 bits menos significativos selecionam o bit 
+                
+                if (ram_addr < 8'h80) begin
+                    byte_addr_from_bit = 8'h20 + ram_addr[7:3];
+                    
+                    if (ram_wr) begin
+                        iram[byte_addr_from_bit][bit_index] <= in_bit_data;
+                    end
+                    if (ram_rd) begin
+                        out_bit_data <= iram[byte_addr_from_bit][bit_index];
+                    end
+                end 
+                else begin                    
+                    // Exemplo para PSW 
+                    if (ram_addr >= 8'hD0 && ram_addr <= 8'hD7) begin
+                        if (ram_wr) sfr_PSW[bit_index] <= in_bit_data;
+                        if (ram_rd) out_bit_data <= sfr_PSW[bit_index];
+                    end
+                    // Exemplo para ACC 
+                    else if (ram_addr >= 8'hE0 && ram_addr <= 8'hE7) begin
+                        if (ram_wr) sfr_ACC[bit_index] <= in_bit_data;
+                        if (ram_rd) out_bit_data <= sfr_ACC[bit_index];
+                    end
+                end
+            end 
+            
+            // MODO DE BYTE
+				
+            else begin
+                if (ram_addr < 8'h80) begin
+                    if (ram_wr) iram[ram_addr] <= ram_data_in;
+                    if (ram_rd) ram_data_out <= iram[ram_addr];
+                end
+                
+                else begin
+                    if (ram_wr) begin
+                        case (ram_addr)
+                            8'h80: sfr_P0 <= ram_data_in;
+                            8'h81: sfr_SP <= ram_data_in;
+                            8'h90: sfr_P1 <= ram_data_in;
+                            8'hA0: sfr_P2 <= ram_data_in;
+                            8'hB0: sfr_P3 <= ram_data_in;
+                            8'hD0: sfr_PSW <= ram_data_in;
+                            8'hE0: sfr_ACC <= ram_data_in;
+                            8'hF0: sfr_B <= ram_data_in;
+                            // Adicionar outros cases...
+                        endcase
+                    end
+                    if (ram_rd) begin
+                        case (ram_addr)
+                            8'h80: ram_data_out <= sfr_P0;
+                            8'h81: ram_data_out <= sfr_SP;
+                            8'h90: ram_data_out <= sfr_P1;
+                            8'hA0: ram_data_out <= sfr_P2;
+                            8'hB0: ram_data_out <= sfr_P3;
+                            8'hD0: ram_data_out <= sfr_PSW;
+                            8'hE0: ram_data_out <= sfr_ACC;
+                            8'hF0: ram_data_out <= sfr_B;
+                            default: ram_data_out <= 8'h00; 
+                        endcase
+                    end
+                end
+            end
+        end
+    end
+endmodule

@@ -1,0 +1,411 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 d/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/simulation/modelsim
+vadd
+Z1 !s110 1764281803
+!i10b 1
+!s100 GPKb4Tf]RL;HITnV;l:352
+IJ8D:]^L1;7mbUe>EIok4U3
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1763778686
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/add.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/add.v
+L0 1
+Z3 OV;L;10.5b;63
+r1
+!s85 0
+31
+Z4 !s108 1764281803.000000
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/add.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/add.v|
+!i113 1
+Z5 o-vlog01compat -work work
+Z6 !s92 -vlog01compat -work work +incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051
+Z7 tCvgOpt 0
+vda
+R1
+!i10b 1
+!s100 =K8>1K6C:P;:UDi0lKiAm2
+IoX?oRShN[ckZlg8acWbki3
+R2
+R0
+w1763837000
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/da.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/da.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/da.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/da.v|
+!i113 1
+R5
+R6
+R7
+vdiv
+R1
+!i10b 1
+!s100 Rj71LWQ;k=g96Fgked_7g3
+I3NJ1fDlXW<aTb:bGH4NkK3
+R2
+R0
+w1764101708
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/div.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/div.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/div.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/div.v|
+!i113 1
+R5
+R6
+R7
+vmul
+R1
+!i10b 1
+!s100 8I<lDI=i8OVjOh]J@J[Wn0
+I?SP>KlXGiG5:PNXL1O0<42
+R2
+R0
+w1763782199
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/mul.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/mul.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/mul.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/mul.v|
+!i113 1
+R5
+R6
+R7
+vpcsadd
+Z8 !s110 1764281804
+!i10b 1
+!s100 oQ1Fi1eJ3B0Hba[ZZk]kG0
+IX21^XN^f@lA<gJEAbUE1K0
+R2
+R0
+w1763844487
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcsadd.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcsadd.v
+L0 1
+R3
+r1
+!s85 0
+31
+Z9 !s108 1764281804.000000
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcsadd.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcsadd.v|
+!i113 1
+R5
+R6
+R7
+vpcuadd
+R8
+!i10b 1
+!s100 <2l7A@okk?gX1KRHLSg[l2
+ILm>Q0AS[J0P2ikkzNSCn:2
+R2
+R0
+w1763844054
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcuadd.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcuadd.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcuadd.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/pcuadd.v|
+!i113 1
+R5
+R6
+R7
+vrl
+R1
+!i10b 1
+!s100 ;?H1C8o0f8?QK8D4^Uc>C1
+Ig42bLncc9iBYTQ[9Nn25N0
+R2
+R0
+w1763840975
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rl.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rl.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rl.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rl.v|
+!i113 1
+R5
+R6
+R7
+vrlc
+R1
+!i10b 1
+!s100 afogXlT<7J?9>MoHVB7;23
+IhL=f2zZAJjR5@Xk?H0Amb0
+R2
+R0
+w1763842640
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rlc.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rlc.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rlc.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rlc.v|
+!i113 1
+R5
+R6
+R7
+vrr
+R1
+!i10b 1
+!s100 M4hI6<U9CeGP^heL:AG_61
+I;2mURHWg63]DBGUaFYjPI2
+R2
+R0
+w1763843096
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rr.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rr.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rr.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rr.v|
+!i113 1
+R5
+R6
+R7
+vrrc
+R1
+!i10b 1
+!s100 8UUW0P>ZRRb<daH[V6KcZ3
+IU95e@?Yo5=0nDOJdL8eU:0
+R2
+R0
+w1763843494
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rrc.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rrc.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rrc.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/rrc.v|
+!i113 1
+R5
+R6
+R7
+vsub
+R1
+!i10b 1
+!s100 n^dK?57Q[Db5[=f:1P7:P1
+I=^2d1Gn:XRV>7Pm=0c0Hd3
+R2
+R0
+w1763845872
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/sub.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/sub.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/sub.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/sub.v|
+!i113 1
+R5
+R6
+R7
+vtb_v8051_module
+R8
+!i10b 1
+!s100 iE5jVmVdd`5_ZN;J>A5:11
+I:U]PS>:U1a8@i^d_A@c]f3
+R2
+R0
+w1764120189
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/tb_v8051_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/tb_v8051_module.v
+L0 3
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/tb_v8051_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/tb_v8051_module.v|
+!i113 1
+R5
+R6
+R7
+vv8051_ALU_module
+R8
+!i10b 1
+!s100 Y2[kP:0Uez[fcVVL[UAJ91
+IOzT151;@5CJ5cjC[N<;Ml2
+R2
+R0
+w1764280563
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ALU_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ALU_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ALU_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ALU_module.v|
+!i113 1
+R5
+R6
+R7
+nv8051_@a@l@u_module
+vv8051_CTR_module
+R8
+!i10b 1
+!s100 EolglgcG1ah24R:9OSg_o3
+IWbHLYb?JD:iQ^4Z[CCRVk2
+R2
+R0
+w1764279883
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_CTR_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_CTR_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_CTR_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_CTR_module.v|
+!i113 1
+R5
+R6
+R7
+nv8051_@c@t@r_module
+vv8051_DEC_module
+R8
+!i10b 1
+!s100 Em?hJNbEX2NU>zS>zW;OG2
+IEJ>]=STlEmJ;0fPBF[5H03
+R2
+R0
+w1764115471
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_DEC_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_DEC_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_DEC_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_DEC_module.v|
+!i113 1
+R5
+R6
+R7
+nv8051_@d@e@c_module
+vv8051_module
+R8
+!i10b 1
+!s100 3U=mXK>BA0Pe8;BA4@AMz3
+IoMWRcA7HZLmQzh?j>VQLg1
+R2
+R0
+w1764111928
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_module.v|
+!i113 1
+R5
+R6
+R7
+vv8051_RAM_module
+R8
+!i10b 1
+!s100 kam@R[@nO2kFl=l9eDiPE2
+I;][C]KH5zG>InzMOJbon;3
+R2
+R0
+w1764271674
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_RAM_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_RAM_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_RAM_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_RAM_module.v|
+!i113 1
+R5
+R6
+R7
+nv8051_@r@a@m_module
+vv8051_ROM_module
+R8
+!i10b 1
+!s100 Td4o<i^7gSf@6^fB`A81I2
+IbLFi^8Ckg@DBCn0mMje[42
+R2
+R0
+w1764094023
+8/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ROM_module.v
+F/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ROM_module.v
+L0 1
+R3
+r1
+!s85 0
+31
+R9
+!s107 /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ROM_module.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|+incdir+/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051|/home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_ROM_module.v|
+!i113 1
+R5
+R6
+R7
+nv8051_@r@o@m_module

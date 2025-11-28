@@ -1,0 +1,6 @@
+
+State Machine - |v8051_module|v8051_CTR_module:U_CTR|cpu_state
+Name cpu_state.CS_3 cpu_state.CS_2 cpu_state.CS_0 
+cpu_state.CS_0 0 0 0 
+cpu_state.CS_2 0 1 1 
+cpu_state.CS_3 1 0 1 

@@ -1,0 +1,81 @@
+module v8051_DEC_module (
+    input [7:0] op_code_in,  // Opcode lido da ROM
+    output reg [8:0] op_code_out 
+    // Formato da Saída:
+    // [8]   : Requer 3º Operando (Instrução de 3 bytes)
+    // [7]   : Requer 2º Operando (Instrução de 2 bytes)
+    // [6:0] : ID da Instrução (Decoded Pointer)
+);
+
+    // --- Definição dos IDs das Instruções (Conforme Tabela 4.5-1) ---
+    // A tese usa valores específicos para o ID (bits 6:0)
+    localparam ID_NOP    = 7'b1001100; // 4Ch
+    localparam ID_ADD_4  = 7'b0000100; // 04h (ADD A, #data)
+    localparam ID_ADD_3  = 7'b0000011; // 03h (ADD A, @Ri)
+    localparam ID_SUBB_1 = 7'b1100000; // 60h (SUBB A, Rn)
+    localparam ID_SUBB_2 = 7'b1100001; // 61h (SUBB A, direct)
+    localparam ID_MOVC_1 = 7'b1001010; // 45h (MOVC A, @A+DPTR)
+    localparam ID_RR     = 7'b1011011; // 5Bh (RR A)
+    localparam ID_RLC    = 7'b1011010; // 5Ah (RLC A)
+    localparam ID_ANL_5  = 7'b0001110; // 0Eh (ANL dir, A)
+    localparam ID_ANL_6  = 7'b0001111; // 0Fh (ANL dir, #data) - 3 Bytes
+    localparam ID_XRL_2  = 7'b1101010; // 6Ah (XRL A, dir)
+    localparam ID_XRL_1  = 7'b1101001; // 69h (XRL A, Rn)
+    
+    // Instruções de Pulo (Necessárias para o teste 'Test_Led' e 'Test_Bcd')
+    // Valores inferidos ou padrões comuns, já que a tabela é parcial
+    localparam ID_SJMP   = 7'b1000000; // Exemplo genérico para saltos
+    localparam ID_DJNZ   = 7'b1000001; 
+    localparam ID_MOV_IR = 7'b0010000; // MOV Immediate
+
+    always @(*) begin
+        case (op_code_in)
+            // ====================================================
+            // INSTRUÇÕES DE 1 BYTE (Bits [8:7] = 00)
+            // ====================================================
+            8'h00: op_code_out = {2'b00, ID_NOP};    // NOP
+            8'h33: op_code_out = {2'b00, ID_RLC};    // RLC A
+            8'h03: op_code_out = {2'b00, ID_RR};     // RR A
+            8'h93: op_code_out = {2'b00, ID_MOVC_1}; // MOVC A, @A+DPTR
+            
+            // Mapeando os opcodes de SUBB e XRL baseados em registrador (Ex: Rn)
+            // Nota: Opcodes como 10011xxx (SUBB) requerem casex ou expansão
+            // Aqui coloquei exemplos diretos para simplificar
+            8'h98: op_code_out = {2'b00, ID_SUBB_1}; // SUBB A, R0 (Exemplo)
+
+            // ====================================================
+            // INSTRUÇÕES DE 2 BYTES (Bits [8:7] = 01)
+            // ====================================================
+            // ADD A, #data (24h)
+            8'h24: op_code_out = {1'b0, 1'b1, ID_ADD_4}; 
+            
+            // SUBB A, direct (95h)
+            8'h95: op_code_out = {1'b0, 1'b1, ID_SUBB_2};
+            
+            // XRL A, direct (65h)
+            8'h65: op_code_out = {1'b0, 1'b1, ID_XRL_2};
+            
+            // SJMP rel (80h - Usado no programa de teste)
+            8'h80: op_code_out = {1'b0, 1'b1, ID_SJMP};
+
+            // MOV A, #data (74h - Usado no programa de teste)
+            8'h74: op_code_out = {1'b0, 1'b1, ID_MOV_IR};
+
+            // ====================================================
+            // INSTRUÇÕES DE 3 BYTES (Bits [8:7] = 11)
+            // ====================================================
+            // ANL direct, #data (53h)
+            // Note que o bit 8 é '1' e o bit 7 é '1'
+            8'h53: op_code_out = {1'b1, 1'b1, ID_ANL_6}; 
+            
+            // DJNZ direct, rel (d5h - Exemplo de 3 bytes)
+            8'hD5: op_code_out = {1'b1, 1'b1, ID_DJNZ};
+
+            // ====================================================
+            // DEFAULT (Segurança)
+            // ====================================================
+            default: op_code_out = {2'b00, ID_NOP}; 
+        endcase
+    end
+
+endmodule

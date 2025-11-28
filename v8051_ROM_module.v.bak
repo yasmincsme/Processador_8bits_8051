@@ -1,0 +1,26 @@
+module v8051_ROM_module (
+    input wire clk,            // Clock para leitura síncrona [cite: 797]
+    input wire rom_rd,         // Sinal de enable de leitura
+    input wire [11:0] rom_addr,// Endereço de 12 bits (4096 posições) [cite: 801]
+    output reg [7:0] rom_data  // Saída de dados de 8 bits [cite: 800]
+);
+
+    // Definição da Matriz de Memória (4096 x 8 bits) [cite: 799]
+    (* rom_style = "block" *) // Diretiva opcional para forçar uso de Block RAM no Quartus
+    reg [7:0] mem [0:4095];
+
+    // Carregamento do Firmware (Arquivo Hexadecimal)
+    // A tese especifica carregar um arquivo de inicialização no power-up [cite: 802]
+    initial begin
+        $readmemh("program.hex", mem);
+    end
+
+    // Lógica de Leitura Síncrona
+    // "The memory address is enabled at the positive clock edge" [cite: 808]
+    always @(posedge clk) begin
+        if (rom_rd) begin
+            rom_data <= mem[rom_addr];
+        end
+    end
+
+endmodule

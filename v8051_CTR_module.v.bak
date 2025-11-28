@@ -1,0 +1,216 @@
+module v8051_CTR_module (
+    input clk,
+    input rst,
+
+    // --- Entradas dos outros Módulos ---
+    input [7:0] rom_data,       // Dado vindo da ROM
+    input [7:0] ram_data_out,   // Dado lido da RAM (Byte)
+    input ram_bit_data_out,     // Dado lido da RAM (Bit)
+    input [8:0] dec_op_in,      // Do Decoder: [8]=3byte?, [7]=2byte?, [6:0]=ID
+    
+    // Resultados da ALU
+    input [7:0] alu_des_1, input [7:0] alu_des_2,
+    input alu_des_cy, input alu_des_ac, input alu_des_ov,
+
+    // --- Saídas de Controle ---
+    // Controle ROM
+    output reg [11:0] rom_addr,
+    output reg rom_rd,
+
+    // Controle RAM
+    output reg [7:0] ram_addr,
+    output reg [7:0] ram_data_in, // Dado para escrever na RAM
+    output reg ram_bit_data_in,   // Dado (bit) para escrever
+    output reg ram_wr,
+    output reg ram_rd,
+    output reg is_bit_addr,
+
+    // Controle ALU
+    output reg [3:0] alu_op_code,
+    output reg [7:0] alu_src_1, output reg [7:0] alu_src_2, output reg [7:0] alu_src_3,
+    output reg alu_src_cy, output reg alu_src_ac,
+
+    // Controle Decoder
+    output [7:0] dec_op_out // Opcode enviado para o Decoder
+);
+
+    // --- Parâmetros de Estado (One-Hot Encoding) ---
+    localparam CS_0 = 4'b0001; // Reset
+    localparam CS_1 = 4'b0010; // Reservado (Int)
+    localparam CS_2 = 4'b0100; // Fetch
+    localparam CS_3 = 4'b1000; // Execute
+
+    // --- Parâmetros da ALU (Devem bater com v8051_ALU_module) ---
+    localparam ALU_NOP = 4'b0000, ALU_ADD = 4'b0001, ALU_PCUADD = 4'b1111;
+
+    // --- IDs de Instruções (Devem bater com v8051_dec) ---
+    localparam ID_NOP = 7'b1001100;
+    localparam ID_ADD_4 = 7'b0000100; // ADD A, #data
+
+    // --- Registradores Internos ---
+    reg [3:0] cpu_state;
+    reg [7:0] exe_state; // Usando One-Hot ou contador simples (aqui simplificado para contador p/ legibilidade)
+    
+    reg [15:0] pc;       // Program Counter
+    reg [7:0] op_reg1;   // Opcode
+    reg [7:0] op_reg2;   // Operando 2
+    reg [7:0] op_reg3;   // Operando 3
+    
+    // Conexão direta para o Decoder
+    assign dec_op_out = op_reg1;
+
+    // Máquina de Estados Principal
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            cpu_state <= CS_0;
+            exe_state <= 0; // ES_0
+            pc <= 16'h0000;
+            
+            // Reset de saídas críticas
+            rom_rd <= 0; ram_wr <= 0; ram_rd <= 0;
+            alu_op_code <= ALU_NOP;
+        end else begin
+            // Default: Desabilita enables de pulso único para evitar escritas múltiplas
+            rom_rd <= 0; ram_wr <= 0; ram_rd <= 0;
+            
+            case (cpu_state)
+                // ============================================================
+                // CS_0: RESET CYCLE (Inicializa Portas e SP) [cite: 316-323]
+                // ============================================================
+                CS_0: begin
+                    case (exe_state)
+                        0: begin // ES_0: Init Port 0
+                            ram_addr <= 8'h80; ram_data_in <= 8'hFF; ram_wr <= 1;
+                            exe_state <= 1;
+                        end
+                        1: begin // ES_1: Init Port 1
+                            ram_addr <= 8'h90; ram_data_in <= 8'hFF; ram_wr <= 1;
+                            exe_state <= 2;
+                        end
+                        // ... (Pular P2/P3 para brevidade) ...
+                        4: begin // ES_4: Init Stack Pointer (SP = 07h)
+                            ram_addr <= 8'h81; ram_data_in <= 8'h07; ram_wr <= 1;
+                            exe_state <= 5;
+                        end
+                        5: begin // ES_5: Fim do Reset
+                            cpu_state <= CS_2; // Vai para Fetch
+                            exe_state <= 0;
+                        end
+                        default: exe_state <= exe_state + 1;
+                    endcase
+                end
+
+                // ============================================================
+                // CS_2: FETCH & DECODE (Busca Instrução) [cite: 404-421]
+                // ============================================================
+                CS_2: begin
+                    case (exe_state)
+                        0: begin // ES_0: Ler ROM[PC]
+                            rom_addr <= pc[11:0];
+                            rom_rd <= 1;
+                            exe_state <= 1;
+                        end
+                        1: begin // ES_1: Incrementar PC (Via ALU)
+                            // PC = PC + 1
+                            alu_src_1 <= pc[7:0]; alu_src_2 <= pc[15:8]; alu_src_3 <= 8'h01;
+                            alu_op_code <= ALU_PCUADD;
+                            exe_state <= 2;
+                        end
+                        2: begin // ES_2: Latch Opcode e Atualizar PC
+                            op_reg1 <= rom_data; // Guarda Opcode
+                            pc <= {alu_des_2, alu_des_1}; // Atualiza PC
+                            exe_state <= 3;
+                        end
+                        3: begin // ES_3: Verificar 2º Byte (Decoder bit 7)
+                            if (dec_op_in[7]) begin // Precisa de 2º byte?
+                                rom_addr <= pc[11:0]; rom_rd <= 1; // Busca próximo
+                                // Prepara incremento
+                                alu_src_1 <= pc[7:0]; alu_src_2 <= pc[15:8]; alu_src_3 <= 8'h01;
+                                alu_op_code <= ALU_PCUADD;
+                                exe_state <= 4;
+                            end else begin
+                                exe_state <= 7; // Pula para fim
+                            end
+                        end
+                        4: begin // ES_4: Verificar 3º Byte (Decoder bit 8)
+                            pc <= {alu_des_2, alu_des_1}; // Atualiza PC do passo anterior
+                            if (dec_op_in[8]) begin
+                                rom_addr <= pc[11:0]; rom_rd <= 1; // Busca 3º byte
+                                // ... Incrementaria PC novamente se necessário ...
+                            end
+                            exe_state <= 5;
+                        end
+                        5: begin // ES_5: Guarda Operando 2
+                            op_reg2 <= rom_data; 
+                            exe_state <= 6;
+                        end
+                        6: begin // ES_6: Guarda Operando 3 (se houver)
+                            op_reg3 <= rom_data; // (Assumindo lógica similar para op3)
+                            exe_state <= 7;
+                        end
+                        7: begin // ES_7: Vai para Execução
+                            alu_op_code <= ALU_NOP; // Reseta ALU
+                            cpu_state <= CS_3;
+                            exe_state <= 0;
+                        end
+                    endcase
+                end
+
+                // ============================================================
+                // CS_3: EXECUTE (Executa baseado no ID) [cite: 513-547]
+                // ============================================================
+                CS_3: begin
+                    // O 'dec_op_in[6:0]' contém o ID da instrução decodificado
+                    case (dec_op_in[6:0])
+                        
+                        // --- Instrução NOP ---
+                        ID_NOP: begin
+                            // Não faz nada, volta para Fetch
+                            cpu_state <= CS_2;
+                            exe_state <= 0;
+                        end
+
+                        // --- Instrução ADD A, #data ---
+                        // Exemplo da tese (Fig 4.1-9)
+                        ID_ADD_4: begin 
+                            case (exe_state)
+                                0: begin // Ler Acumulador (ACC - E0h)
+                                    ram_addr <= 8'hE0; ram_rd <= 1; is_bit_addr <= 0;
+                                    exe_state <= 1;
+                                end
+                                1: begin // Calcular Soma na ALU
+                                    // src1 = ACC (lido da RAM), src2 = Imediato (op_reg2)
+                                    alu_src_1 <= ram_data_out; 
+                                    alu_src_2 <= op_reg2; 
+                                    alu_op_code <= ALU_ADD;
+                                    exe_state <= 2;
+                                end
+                                2: begin // Escrever Resultado no ACC e Atualizar Flags
+                                    // Escreve ACC
+                                    ram_addr <= 8'hE0; 
+                                    ram_data_in <= alu_des_1; 
+                                    ram_wr <= 1;
+                                    // (Faltaria escrever PSW com as flags des_cy, des_ov...)
+                                    exe_state <= 7;
+                                end
+                                7: begin
+                                    cpu_state <= CS_2; // Volta para Fetch
+                                    exe_state <= 0;
+                                end
+                                default: exe_state <= exe_state + 1;
+                            endcase
+                        end
+
+                        // --- Adicione outros CASES aqui (MOV, SJMP, etc) ---
+                        
+                        default: begin // Se não souber executar, volta para Fetch (segurança)
+                            cpu_state <= CS_2;
+                            exe_state <= 0;
+                        end
+                    endcase
+                end
+            endcase
+        end
+    end
+
+endmodule

@@ -1,0 +1,5 @@
+75  // 000: MOV direct, #data
+F0  // 001: B register
+12  // 002: Data 12h
+
+00  // 016: NOP

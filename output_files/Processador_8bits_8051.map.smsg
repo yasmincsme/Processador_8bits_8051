@@ -1,0 +1,1 @@
+Warning (10268): Verilog HDL information at v8051_RAM_module.v(60): always construct contains both blocking and non-blocking assignments File: /home/yasmin/Documents/github/quartus_verilog/Processador_8bits_8051/v8051_RAM_module.v Line: 60

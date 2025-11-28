@@ -1,0 +1,178 @@
+$date
+	Tue Nov 25 15:45:03 2025
+$end
+$version
+	ModelSim Version 10.5b
+$end
+$timescale
+	1ps
+$end
+
+$scope module tb_v8051_ROM_module $end
+$var reg 1 ! clk $end
+$var reg 1 " rom_rd $end
+$var reg 12 # rom_addr [11:0] $end
+$var wire 1 $ rom_data [7] $end
+$var wire 1 % rom_data [6] $end
+$var wire 1 & rom_data [5] $end
+$var wire 1 ' rom_data [4] $end
+$var wire 1 ( rom_data [3] $end
+$var wire 1 ) rom_data [2] $end
+$var wire 1 * rom_data [1] $end
+$var wire 1 + rom_data [0] $end
+
+$scope module dut $end
+$var wire 1 , clk $end
+$var wire 1 - rom_rd $end
+$var wire 1 . rom_addr [11] $end
+$var wire 1 / rom_addr [10] $end
+$var wire 1 0 rom_addr [9] $end
+$var wire 1 1 rom_addr [8] $end
+$var wire 1 2 rom_addr [7] $end
+$var wire 1 3 rom_addr [6] $end
+$var wire 1 4 rom_addr [5] $end
+$var wire 1 5 rom_addr [4] $end
+$var wire 1 6 rom_addr [3] $end
+$var wire 1 7 rom_addr [2] $end
+$var wire 1 8 rom_addr [1] $end
+$var wire 1 9 rom_addr [0] $end
+$var reg 8 : rom_data [7:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+0"
+b0 #
+bx :
+x+
+x*
+x)
+x(
+x'
+x&
+x%
+x$
+09
+08
+07
+06
+05
+04
+03
+02
+01
+00
+0/
+0.
+0-
+0,
+$end
+#10000
+1!
+1,
+#20000
+0!
+0,
+#30000
+1!
+1,
+1"
+1-
+#40000
+0!
+0,
+#50000
+1!
+1,
+b1110101 :
+1+
+0*
+1)
+0(
+1'
+1&
+1%
+0$
+#51000
+b1 #
+19
+#60000
+0!
+0,
+#70000
+1!
+1,
+b11110000 :
+0+
+0)
+1$
+#71000
+b10 #
+09
+18
+#80000
+0!
+0,
+#90000
+1!
+1,
+b10010 :
+1*
+0&
+0%
+0$
+#91000
+b11 #
+19
+#100000
+0!
+0,
+#110000
+1!
+1,
+b1110100 :
+0*
+1)
+1&
+1%
+#111000
+b100 #
+09
+08
+17
+#120000
+0!
+0,
+#130000
+1!
+1,
+b111010 :
+1*
+0)
+1(
+0%
+#131000
+0"
+b101 #
+0-
+19
+#140000
+0!
+0,
+#150000
+1!
+1,
+#160000
+0!
+0,
+#170000
+1!
+1,
+#180000
+0!
+0,
+#190000
+1!
+1,
